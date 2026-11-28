@@ -1,6 +1,6 @@
 # Wedding Website
 
-[View Live](http://dreamy-pike-2f7eb3.netlify.com)
+[View Live Site](https://mrishab.github.io/victor-wedding-website/)
 
 # Prerequisites
 
