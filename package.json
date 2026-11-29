@@ -14,7 +14,7 @@
   },
   "scripts": {
     "start": "serve -s dist",
-    "build": "webpack",
+    "build": "NODE_OPTIONS=--openssl-legacy-provider webpack",
     "start:dev": "webpack-dev-server --mode development"
   },
   "eslintConfig": {
