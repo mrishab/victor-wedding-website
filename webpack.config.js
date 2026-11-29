@@ -18,7 +18,10 @@ module.exports = {
     output: {
         path: path.resolve(__dirname, "dist"),
         filename: "bundle.js",
-        publicPath: "/"
+        // Relative so assets resolve correctly when served from a subpath
+        // (e.g. https://mrishab.github.io/victor-wedding-website/) as well as
+        // from a site root (e.g. Netlify).
+        publicPath: ""
     },
 
     resolve: {
