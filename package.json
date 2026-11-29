@@ -2,6 +2,7 @@
   "name": "victor-wedding-website",
   "version": "0.1.0",
   "private": true,
+  "homepage": "https://mrishab.github.io/victor-wedding-website/",
   "dependencies": {
     "circletype": "^2.3.0",
     "html-loader": "^0.5.5",
