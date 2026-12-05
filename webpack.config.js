@@ -1,9 +1,7 @@
 const path = require("path");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
-const {CleanWebpackPlugin} = require("clean-webpack-plugin");
-const TerserJSPlugin = require("terser-webpack-plugin");
-const OptimizeCSSAssetsWebpackPlugin = require("optimize-css-assets-webpack-plugin");
+const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 
 module.exports = {
     entry: "./src/index.js",
@@ -21,7 +19,8 @@ module.exports = {
         // Relative so assets resolve correctly when served from a subpath
         // (e.g. https://mrishab.github.io/victor-wedding-website/) as well as
         // from a site root (e.g. Netlify).
-        publicPath: ""
+        publicPath: "",
+        clean: true
     },
 
     resolve: {
@@ -32,23 +31,22 @@ module.exports = {
         rules: [
             {
                 test: /\.js$/,
-                exclude: "/node_modules/",
-                loader: "babel-loader",
-                options: {
-                    presets: ["@babel/preset-env", "@babel/preset-react"]
+                exclude: /node_modules/,
+                use: {
+                    loader: "babel-loader",
+                    options: {
+                        presets: ["@babel/preset-env", "@babel/preset-react"]
+                    }
                 }
             }, {
                 test: /\.css$/,
                 use: [MiniCssExtractPlugin.loader, "css-loader"]
             }, {
                 test: /\.(webp|ttf|eot|svg|png|jpe?g|gif|ico)$/,
-                loaders: [{
-                        loader: "file-loader",
-                        options: {
-                            name: "[name].[ext]"
-                        }
-                    }
-                ]
+                type: "asset/resource",
+                generator: {
+                    filename: "[name][ext]"
+                }
             }, {
                 test: /\.html$/,
                 use: ["html-loader"]
@@ -58,8 +56,8 @@ module.exports = {
 
     optimization: {
         minimizer: [
-            new TerserJSPlugin({}),
-            new OptimizeCSSAssetsWebpackPlugin({})
+            "...",
+            new CssMinimizerPlugin()
         ]
     },
 
@@ -73,8 +71,6 @@ module.exports = {
             filename: "[name].css",
             chunkFilename: "[id].css",
             ignoreOrder: false
-        }),
-
-        new CleanWebpackPlugin()
-    ],
-}
+        })
+    ]
+};
