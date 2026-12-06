@@ -15,7 +15,7 @@ module.exports = {
 
     output: {
         path: path.resolve(__dirname, "dist"),
-        filename: "bundle.js",
+        filename: "bundle.[contenthash].js",
         // Relative so assets resolve correctly when served from a subpath
         // (e.g. https://mrishab.github.io/victor-wedding-website/) as well as
         // from a site root (e.g. Netlify).
@@ -68,8 +68,8 @@ module.exports = {
         }),
 
         new MiniCssExtractPlugin({
-            filename: "[name].css",
-            chunkFilename: "[id].css",
+            filename: "[name].[contenthash].css",
+            chunkFilename: "[id].[contenthash].css",
             ignoreOrder: false
         })
     ]
