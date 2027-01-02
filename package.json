@@ -41,6 +41,6 @@
     "serve": "^14.2.8",
     "webpack": "^5.114.5",
     "webpack-cli": "^7.0.0",
-    "webpack-dev-server": "^6.1.0"
+    "webpack-dev-server": "^6.4.1"
   }
 }
